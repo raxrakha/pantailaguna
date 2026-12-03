@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fasilitas - Pantai Laguna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --malam:#06293a; --laut:#0d6e83; --toska:#27b5a6; --buih:#e9f8f5;
+  --pasir:#f7efdc; --karang:#ff7a59; --teks:#0f2f3b;
+  --kartu:#ffffff; --garis:rgba(6,41,58,.12); --judul:#06293a; --lencana:#e9f8f5; --lencana-t:#0d6e83;
+  --display:"Fraunces",Georgia,serif; --body:"Outfit","Segoe UI",system-ui,sans-serif;
+}
+:root[data-tema="gelap"]{
+  --pasir:#08202c; --teks:#d8e9ee; --kartu:#0e3040; --garis:rgba(255,255,255,.14);
+  --judul:#f1f8fa; --lencana:#124256; --lencana-t:#7fe0d4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:var(--body);color:var(--teks);background:var(--pasir);line-height:1.7;font-size:1.05rem;transition:background .35s,color .35s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--karang);outline-offset:3px}
+
+#progres{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--toska),var(--karang));z-index:50}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.9rem clamp(1rem,4vw,3rem);color:#fff;transition:background .3s,box-shadow .3s,padding .3s}
+.nav.solid{background:rgba(6,41,58,.88);backdrop-filter:blur(12px);box-shadow:0 4px 24px rgba(0,0,0,.25);padding-block:.6rem}
+.logo{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none}
+.menu{display:flex;align-items:center;gap:.2rem;list-style:none}
+.menu a{display:block;padding:.45rem .9rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.98rem;transition:background .2s,color .2s}
+.menu a:hover,.menu a.aktif{background:#fff;color:var(--malam)}
+.alat{display:flex;gap:.5rem}
+.ikon-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;
+  cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:background .2s}
+.ikon-btn:hover{background:rgba(255,255,255,.28)}
+#burger{display:none}
+
+/* HERO */
+.hero{position:relative;min-height:58vh;min-height:58svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;
+  background:linear-gradient(180deg,rgba(6,41,58,.5) 0%,rgba(6,41,58,.35) 50%,rgba(6,41,58,.85) 100%),
+             url("pantai.jpg") center/cover no-repeat,linear-gradient(160deg,var(--laut),var(--toska))}
+.hero-isi{padding:7rem 1.2rem 6rem;max-width:900px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,11vw,6.5rem);line-height:1;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.35);
+  animation:muncul 1s cubic-bezier(.2,.7,.2,1) both}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.35rem);margin-top:1rem;text-shadow:0 2px 12px rgba(0,0,0,.4);animation:muncul 1s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes muncul{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ombak{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(60px,10vw,120px)}
+.ombak use{fill:var(--pasir);animation:gerak 16s linear infinite;transition:fill .35s}
+.ombak use:nth-child(1){animation-duration:10s;opacity:.45}
+.ombak use:nth-child(2){animation-duration:14s;opacity:.7}
+.ombak use:nth-child(3){animation-duration:20s}
+@keyframes gerak{from{transform:translateX(-90px)}to{transform:translateX(85px)}}
+@media (prefers-reduced-motion:reduce){.ombak use,.hero h1,.hero p{animation:none}html{scroll-behavior:auto}}
+
+/* TOMBOL */
+.tombol{display:inline-block;background:var(--karang);color:#fff;font:600 1rem var(--body);text-decoration:none;padding:.9rem 2rem;border-radius:999px;border:0;cursor:pointer;
+  box-shadow:0 10px 28px rgba(255,122,89,.45);transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.tombol:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(255,122,89,.55)}
+.tombol.polos{background:var(--kartu);color:var(--judul);border:1px solid var(--garis);box-shadow:none}
+.tombol.polos:hover{background:var(--malam);color:#fff}
+
+/* ISI */
+.bagian{max-width:1000px;margin:0 auto;padding:4rem 1.4rem 2rem}
+h2.jdl{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--judul);margin-bottom:.6rem;text-align:center}
+.pengantar{text-align:center;max-width:52ch;margin:0 auto 1.8rem;opacity:.85}
+
+/* FILTER */
+.filter{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2rem}
+.chip{padding:.5rem 1.2rem;border-radius:999px;border:1.5px solid var(--laut);background:transparent;color:var(--lencana-t);font:500 .98rem var(--body);cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{background:var(--lencana)}
+.chip[aria-pressed="true"]{background:var(--laut);color:#fff}
+
+/* KARTU FASILITAS */
+.kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;align-items:start}
+.fas{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;padding:2rem 1.4rem 1.5rem;background:var(--kartu);border:1px solid var(--garis);border-radius:22px;
+  transition:transform .25s,box-shadow .25s}
+.fas:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(6,41,58,.22)}
+.fas[hidden]{display:none}
+.fas .ikon{display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--lencana);font-size:2rem;line-height:1}
+.fas strong{font-family:var(--display);font-size:1.3rem;line-height:1.25;color:var(--judul)}
+.fas .label{font-size:.85rem;background:var(--lencana);color:var(--lencana-t);padding:.1rem .7rem;border-radius:999px;font-weight:600}
+.fas button.detail{margin-top:.3rem;background:none;border:0;color:var(--karang);font:600 .95rem var(--body);cursor:pointer}
+.fas .isi{display:none;font-size:.97rem;opacity:.9}
+.fas.buka .isi{display:block}
+.kosong{text-align:center;opacity:.8;margin-top:1rem}
+
+/* CHECKLIST */
+.siapkan{max-width:820px;margin:0 auto;padding:3rem 1.4rem 1rem}
+.siapkan ul{list-style:none;margin-top:1.4rem}
+.siapkan li{border-bottom:1px solid var(--garis)}
+.siapkan label{display:flex;gap:.8rem;align-items:center;padding:.9rem .2rem;cursor:pointer}
+.siapkan input{width:1.25rem;height:1.25rem;accent-color:var(--karang);flex:none}
+.siapkan input:checked+span{text-decoration:line-through;opacity:.55}
+.progres-cek{text-align:center;font-weight:600;color:var(--lencana-t);margin-top:1rem}
+
+.lanjut{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;padding:2.5rem 1.4rem 5rem}
+
+/* PEMBUAT */
+.pembuat{background:linear-gradient(160deg,var(--malam),var(--laut));color:#fff;padding:5rem 1.4rem}
+.pembuat h2{color:#fff;margin-bottom:1.8rem}
+.profil{max-width:760px;margin:0 auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(8px);border-radius:28px;padding:2.2rem;display:grid;grid-template-columns:auto 1fr;gap:1.8rem;align-items:center}
+.avatar{position:relative;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:var(--karang);
+  font-family:var(--display);font-weight:800;font-size:2.4rem;border:4px solid rgba(255,255,255,.7);overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.profil h3{font-family:var(--display);font-size:1.6rem;line-height:1.2}
+.nim{display:inline-block;margin:.5rem .4rem .8rem 0;background:rgba(255,255,255,.18);padding:.2rem .9rem;border-radius:999px;font-weight:600;font-size:.95rem}
+.profil p{opacity:.9;max-width:44ch}
+.sosmed{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.22)}
+.sosmed a{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:500;font-size:.98rem;
+  background:#fff;color:var(--malam);padding:.55rem 1.1rem .55rem .7rem;border-radius:999px;transition:transform .2s,background .2s,color .2s}
+.sosmed svg{width:22px;height:22px;flex:none}
+.sosmed a:hover{transform:translateY(-3px);background:var(--karang);color:#fff}
+
+footer{background:#041d29;color:#fff;text-align:center;padding:2.2rem 1rem;font-weight:500;letter-spacing:.03em}
+footer small{display:block;opacity:.65;font-weight:400;margin-top:.3rem}
+
+#keatas{position:fixed;right:1.2rem;bottom:1.2rem;width:48px;height:48px;border-radius:50%;border:0;background:var(--karang);color:#fff;font-size:1.3rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s;z-index:30}
+#keatas.tampil{opacity:1;pointer-events:auto;transform:none}
+
+@media (max-width:860px){
+  #burger{display:grid}
+  .menu{position:fixed;inset:0 0 auto 0;flex-direction:column;align-items:stretch;background:rgba(6,41,58,.97);padding:5rem 1.2rem 1.5rem;gap:.3rem;
+    transform:translateY(-110%);transition:transform .35s;z-index:-1}
+  .menu.buka{transform:none}
+  .menu a{padding:.8rem 1rem;font-size:1.1rem}
+  .nav{z-index:45}
+  .profil{grid-template-columns:1fr;text-align:center;justify-items:center;padding:1.8rem 1.3rem}
+  .sosmed{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div id="progres"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="index.html">Pantai Laguna</a>
+  <nav aria-label="Menu utama">
+    <ul class="menu" id="menu">
+      <li><a href="deskripsi.html">Deskripsi</a></li>
+      <li><a href="lokasi.html">Lokasi</a></li>
+      <li><a href="informasi.html">Sejarah</a></li>
+      <li><a href="Fasilitas.html" class="aktif" aria-current="page">Fasilitas</a></li>
+      <li><a href="Gambar.html">Galeri</a></li>
+      <li><a href="#pembuat">Pembuat</a></li>
+    </ul>
+  </nav>
+  <div class="alat">
+    <button class="ikon-btn" id="tema" aria-label="Ganti mode gelap atau terang">🌙</button>
+    <button class="ikon-btn" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-isi">
+    <h1>Fasilitas</h1>
+    <p>Yang tersedia untuk kenyamanan pengunjung Pantai Laguna.</p>
+  </div>
+  <svg class="ombak" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+    <defs><path id="g" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+    <g><use href="#g" x="48" y="0"/><use href="#g" x="48" y="3"/><use href="#g" x="48" y="6"/></g>
+  </svg>
+</section>
+
+<main>
+  <section class="bagian">
+    <h2 class="jdl">Fasilitas Pengunjung</h2>
+    <p class="pengantar">Pilih kategori untuk menyaring, lalu tekan "Lihat detail" untuk keterangan tiap fasilitas.</p>
+
+    <div class="filter" role="group" aria-label="Filter kategori">
+      <button class="chip" data-k="semua" aria-pressed="true">Semua</button>
+      <button class="chip" data-k="umum" aria-pressed="false">Umum</button>
+      <button class="chip" data-k="ibadah" aria-pressed="false">Ibadah</button>
+      <button class="chip" data-k="menginap" aria-pressed="false">Menginap</button>
+    </div>
+
+    <div class="kartu" id="daftar">
+      <article class="fas" data-k="umum">
+        <span class="ikon">🅿️</span><strong>Area Parkir</strong><span class="label">Umum</span>
+        <button class="detail" aria-expanded="false">Lihat detail</button>
+        <p class="isi">Tempat memarkir kendaraan selama berkunjung. Parkirlah dengan rapi dan simpan barang berharga dengan aman.</p>
+      </article>
+      <article class="fas" data-k="umum">
+        <span class="ikon">🚻</span><strong>Kamar Mandi / Toilet Umum</strong><span class="label">Umum</span>
+        <button class="detail" aria-expanded="false">Lihat detail</button>
+        <p class="isi">Tersedia untuk bersih-bersih setelah bermain di pantai. Bawa pakaian ganti dan jaga kebersihannya.</p>
+      </article>
+      <article class="fas" data-k="menginap">
+        <span class="ikon">🏠</span><strong>Penginapan / Homestay</strong><span class="label">Menginap</span>
+        <button class="detail" aria-expanded="false">Lihat detail</button>
+        <p class="isi">Pilihan menginap bagi yang ingin menikmati pantai lebih lama, termasuk pagi dan sore hari.</p>
+      </article>
+      <article class="fas" data-k="ibadah">
+        <span class="ikon">🕌</span><strong>Musholla</strong><span class="label">Ibadah</span>
+        <button class="detail" aria-expanded="false">Lihat detail</button>
+        <p class="isi">Tempat beribadah bagi pengunjung muslim. Jaga ketenangan dan kebersihan selama berada di sana.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="siapkan" id="siapkan">
+    <h2 class="jdl">Siapkan sebelum berangkat</h2>
+    <p class="pengantar">Centang barang yang sudah siap. Centangan Anda tersimpan di perangkat ini.</p>
+    <ul>
+      <li><label><input type="checkbox"><span>Tabir surya dan topi</span></label></li>
+      <li><label><input type="checkbox"><span>Pakaian ganti dan handuk</span></label></li>
+      <li><label><input type="checkbox"><span>Air minum dan bekal</span></label></li>
+      <li><label><input type="checkbox"><span>Uang tunai secukupnya</span></label></li>
+      <li><label><input type="checkbox"><span>Kantong sampah</span></label></li>
+    </ul>
+    <p class="progres-cek" id="progresCek" aria-live="polite"></p>
+  </section>
+
+  <div class="lanjut">
+    <a class="tombol polos" href="index.html">Kembali ke beranda</a>
+    <a class="tombol" href="Gambar.html">Lihat galeri</a>
+  </div>
+
+  <section class="pembuat" id="pembuat">
+    <h2 class="jdl">Tentang Pembuat</h2>
+    <div class="profil">
+      <div class="avatar">
+        <span aria-hidden="true">RR</span>
+        <img src="me.jpeg" alt="Foto Rakiza" onerror="this.remove()">
+      </div>
+      <div>
+        <h3>Rakiza Rakha Ardiansya</h3>
+        <span class="nim">NIM 2657201048</span><span class="nim">Prodi Sistem Informasi</span>
+        <p>Pembuat website ini. Website ini dibuat untuk memperkenalkan keindahan Pantai Laguna kepada lebih banyak orang.</p>
+      </div>
+      <div class="sosmed">
+        <a href="https://www.instagram.com/rakharakiza?vrfl=ZXNjbnF1MDM2NTNk&utm_source=qr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#e1306c"/></svg>
+          Instagram</a>
+        <a href="https://www.tiktok.com/@rakharakiza?_r=1&_t=ZS-9Akqip8cats" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/></svg>
+          TikTok</a>
+        <a href="https://github.com/raxrakha" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#24292f"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          GitHub</a>
+        <a href="https://wa.me/62857509703350" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M9 9c.5 2.5 2.5 4.5 6 6l1.2-1.5-2-1-1 .8c-.9-.4-1.7-1.2-2.1-2.1l.8-1-1-2z"/></svg>
+          WhatsApp</a>
+        <a href="mailto:rakizaraka0@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0d6e83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>
+          Email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  RAKIZA RAKHA ARDIANSYA &nbsp;|&nbsp; 2657201048
+  <small>© 2026 Pantai Laguna · Dibuat untuk memenuhi tugas DPW dari Universitas Muhammadiyah Bengkulu</small>
+</footer>
+
+<button id="keatas" aria-label="Kembali ke atas">↑</button>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const ambil = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+/* Mode gelap (kunci sama dengan halaman beranda) */
+const root = document.documentElement, tombolTema = $('#tema');
+function setTema(t){ root.dataset.tema = t; tombolTema.textContent = t === 'gelap' ? '☀️' : '🌙'; }
+setTema(ambil('tema') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'gelap' : 'terang'));
+tombolTema.onclick = () => { const t = root.dataset.tema === 'gelap' ? 'terang' : 'gelap'; setTema(t); simpan('tema', t); };
+
+/* Nav, progres scroll, tombol ke atas */
+const nav = $('#nav'), progres = $('#progres'), atas = $('#keatas');
+function onScroll(){
+  const y = scrollY, tinggi = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle('solid', y > 40);
+  progres.style.width = (tinggi > 0 ? y / tinggi * 100 : 0) + '%';
+  atas.classList.toggle('tampil', y > 600);
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+atas.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+/* Menu mobile */
+const burger = $('#burger'), menu = $('#menu');
+burger.onclick = () => { const b = menu.classList.toggle('buka'); burger.setAttribute('aria-expanded', b); burger.textContent = b ? '✕' : '☰'; };
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('buka'); burger.textContent = '☰'; burger.setAttribute('aria-expanded', false); } });
+
+/* Filter kategori */
+const kartuFas = $$('.fas');
+$$('.chip').forEach(c => c.onclick = () => {
+  $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  kartuFas.forEach(k => k.hidden = !(c.dataset.k === 'semua' || k.dataset.k === c.dataset.k));
+});
+
+/* Detail fasilitas (buka/tutup) */
+$$('.fas .detail').forEach(b => b.onclick = () => {
+  const k = b.closest('.fas'), buka = k.classList.toggle('buka');
+  b.setAttribute('aria-expanded', buka);
+  b.textContent = buka ? 'Tutup detail' : 'Lihat detail';
+});
+
+/* Checklist tersimpan */
+const cek = $$('.siapkan input');
+const status = () => {
+  const n = cek.filter(c => c.checked).length;
+  $('#progresCek').textContent = n === cek.length ? 'Semua siap. Selamat berlibur! 🌊' : `${n} dari ${cek.length} barang siap`;
+};
+try { const s = JSON.parse(ambil('cekFasilitas') || '[]'); cek.forEach((c, i) => c.checked = !!s[i]); } catch (e) {}
+cek.forEach(c => c.onchange = () => { simpan('cekFasilitas', JSON.stringify(cek.map(x => x.checked))); status(); });
+status();
+</script>
+</body>
+</html>
